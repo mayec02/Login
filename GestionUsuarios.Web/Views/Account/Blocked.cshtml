@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "Cuenta Bloqueada";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+
+<div class="login-stack">
+    <div class="login-card text-center">
+        <img src="~/images/Ilustracion_soporte.png" alt="Cuenta bloqueada" class="card-illustration" />
+
+        <h4 class="card-title">Cuenta bloqueada<br />temporalmente</h4>
+        <p class="card-text">
+            Ha excedido el número máximo de intentos fallidos (5).
+            Por seguridad, su cuenta ha sido bloqueada temporalmente.
+            Intente nuevamente más tarde.
+        </p>
+
+        <div class="d-grid mt-4">
+            <a asp-action="Login" class="btn-login">Volver al inicio</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Activación de Cuenta";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+    var nombre = ViewBag.Nombres as string ?? "Usuario";
+}
+
+<div class="login-stack">
+    <div class="login-card text-center">
+        <img src="~/images/Ilustracion_bienvenida.png" alt="Bienvenida" class="card-illustration" />
+
+        <h4 class="card-title">¡Bienvenido(a), @nombre!</h4>
+        <p class="card-text mb-1">Su cuenta en el aplicativo ha sido activada.</p>
+        <p class="card-text">Ya puede iniciar sesión.</p>
+
+        <form asp-action="ActivateConfirm" method="post" class="mt-4">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="userId" value="@ViewBag.UserId" />
+            <div class="d-grid">
+                <button type="submit" class="btn-login">Iniciar sesión</button>
+            </div>
+        </form>
+    </div>
+</div>

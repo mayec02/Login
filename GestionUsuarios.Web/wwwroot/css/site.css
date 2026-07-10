@@ -1,0 +1,640 @@
+/* =====================================================================
+   Gestión de Usuarios — CEPLAN
+   Hoja de estilos principal
+   ---------------------------------------------------------------------
+   Organización:
+     1. Variables de diseño (design tokens)
+     2. Base
+     3. Layout de Login (barra, fondo, footer institucional)
+     4. Tarjeta de Login (toggle, campos, botón, soporte, toasts)
+     5. Layout principal (sidebar + header + footer)
+     6. Página de Perfil
+     7. Responsive
+   ===================================================================== */
+
+/* 1. VARIABLES ======================================================== */
+:root {
+    --ceplan-red: #981b1e;
+    --ceplan-red-dark: #7a1518;
+    --ceplan-red-light: #c02428;
+
+    --ceplan-blue: #2c63c2;
+    --ceplan-blue-dark: #234f9c;
+    --ceplan-blue-soft: #8daaf5;
+
+    --gray-50: #f8fafc;
+    --gray-100: #f4f6f8;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-500: #64748b;
+    --gray-700: #334155;
+    --gray-900: #0f172a;
+    --white: #ffffff;
+
+    --danger: #dc3545;
+    --success: #1e8e3e;
+    --success-soft: #e6f4ea;
+    --warning: #f59e0b;
+    --warning-dark: #d9820b;
+    --warning-soft: rgba(245, 158, 11, 0.14);
+    --info-soft: #eaf1fc;
+
+    --sidebar-width: 60px;
+
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --transition: all 0.2s ease;
+}
+
+/* 2. BASE ============================================================= */
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--gray-900);
+    background-color: var(--gray-100);
+}
+
+.link-blue {
+    color: var(--ceplan-blue);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 12px;
+}
+.link-blue:hover { text-decoration: underline; }
+
+/* 3. LAYOUT DE LOGIN ================================================== */
+.login-body {
+    background: var(--gray-50);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.login-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra roja superior */
+.top-bar {
+    background-color: var(--ceplan-red);
+    height: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+}
+.header-logo-left { display: flex; align-items: center; }
+
+/* Fondo con ilustración de Machu Picchu (atenuada con una capa clara encima) */
+.login-background {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: #f1f4f6;
+    background-image: linear-gradient(rgba(241, 244, 246, 0.6), rgba(241, 244, 246, 0.6)), url('../images/image.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+}
+
+/* Footer institucional: grupo de bloques agrupado a la derecha */
+.login-footer-boxes {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    align-items: stretch;
+    height: 48px;
+    background-color: var(--white);
+}
+.footer-box-white {
+    background-color: var(--white);
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.footer-box-red {
+    background-color: var(--ceplan-red-light);
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 600;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+}
+.footer-box-darkgray {
+    background-color: #555555;
+    color: var(--white);
+    font-size: 12px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    line-height: 1.2;
+}
+.footer-box-lightgray {
+    background-color: #999999;
+    color: var(--white);
+    font-size: 12px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    line-height: 1.2;
+}
+
+/* 4. TARJETA DE LOGIN ================================================= */
+.login-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.login-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 32px;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Toggle DNI / CE (control segmentado) */
+.doc-toggle {
+    display: flex;
+    background: var(--gray-100);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    margin-bottom: 24px;
+}
+.doc-toggle-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-500);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+.doc-toggle-btn.active {
+    background: var(--white);
+    color: var(--ceplan-blue);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Aviso corto de intentos restantes (sin caja, solo texto) */
+.attempts-note {
+    color: var(--danger);
+    font-size: 12px;
+    margin: -8px 0 16px;
+}
+
+/* Campos del formulario */
+.field-group { margin-bottom: 16px; }
+.field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-700);
+    margin-bottom: 6px;
+}
+.field-error {
+    display: block;
+    color: var(--danger);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* Grupo de input con icono */
+.login-input-group .input-group-text {
+    background: var(--white);
+    border-color: var(--gray-300);
+    color: var(--gray-500);
+}
+.login-input-group .form-control {
+    border-color: var(--gray-300);
+    border-left: none;
+    font-size: 14px;
+    box-shadow: none;
+}
+.login-input-group .form-control:focus {
+    border-color: var(--gray-300);
+    box-shadow: none;
+}
+.login-input-group .input-group-text:first-child { border-right: none; }
+.toggle-password {
+    background: var(--white);
+    border-color: var(--gray-300);
+    border-left: none;
+    color: var(--gray-500);
+    cursor: pointer;
+}
+.toggle-password:hover { color: var(--ceplan-blue); }
+
+/* Estado de foco resaltando todo el grupo */
+.login-input-group:focus-within .input-group-text,
+.login-input-group:focus-within .form-control {
+    border-color: var(--ceplan-blue);
+}
+
+/* Estado inválido (validación cliente) */
+.login-input-group:has(.is-invalid) .input-group-text,
+.login-input-group:has(.is-invalid) .form-control,
+.login-input-group:has(.input-validation-error) .input-group-text,
+.login-input-group:has(.input-validation-error) .form-control {
+    border-color: var(--danger);
+}
+
+/* Botón principal azul (Ingresar / Iniciar sesión / Volver al inicio).
+   Única fuente de verdad para sus 3 estados — sin clases extra, todo con
+   pseudo-clases nativas:
+     claro  (--ceplan-blue-soft) = deshabilitado, no se puede hacer clic
+     medio  (--ceplan-blue)      = habilitado, en reposo
+     oscuro (--ceplan-blue-dark) = mouse encima, foco de teclado, o clic */
+.btn-login {
+    background-color: var(--ceplan-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.btn-login:not(:disabled):hover,
+.btn-login:not(:disabled):focus-visible,
+.btn-login:not(:disabled):active {
+    background-color: var(--ceplan-blue-dark);
+    color: var(--white);
+}
+.btn-login:disabled {
+    background-color: var(--ceplan-blue-soft);
+    cursor: not-allowed;
+}
+
+/* Tarjeta de soporte */
+.support-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 16px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.support-icon { height: 32px; }
+.support-text {
+    font-size: 12px;
+    color: var(--gray-500);
+    line-height: 1.4;
+}
+
+/* Título de tarjetas simples (activación / bloqueo) */
+.card-title { font-size: 18px; font-weight: 600; color: var(--gray-900); margin-bottom: 12px; }
+.card-text { font-size: 14px; color: var(--gray-500); line-height: 1.5; }
+.card-illustration { height: 72px; margin-bottom: 20px; }
+
+/* Toasts (sesión expirada / activación) */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1080;
+    max-width: 360px;
+}
+.session-toast {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--info-soft);
+    border: 1px solid var(--ceplan-blue);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: 14px 16px 17px;
+    font-size: 13px;
+    color: var(--gray-700);
+}
+.session-toast i { color: var(--ceplan-blue); font-size: 18px; }
+.session-toast-success { background: var(--success-soft); border-color: var(--success); }
+.session-toast-success i { color: var(--success); }
+.toast-close {
+    background: none;
+    border: none;
+    font-size: 18px;
+    line-height: 1;
+    color: var(--gray-500);
+    cursor: pointer;
+    margin-left: auto;
+}
+
+/* Barra de progreso: indica el tiempo restante antes del cierre automático */
+.toast-progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 3px;
+    width: 100%;
+    background: var(--ceplan-blue);
+    transform-origin: left;
+    animation-name: toast-countdown;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+}
+.session-toast-success .toast-progress { background: var(--success); }
+
+@keyframes toast-countdown {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .toast-progress { animation: none; }
+}
+
+/* Modal de aviso de expiración de sesión */
+.session-modal-dialog { max-width: 480px; }
+.session-modal-content {
+    border: none;
+    border-radius: var(--radius-md);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+}
+.session-modal-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px;
+}
+.session-modal-icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--warning);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+.session-modal-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--gray-900);
+    margin: 0 0 6px;
+}
+.session-modal-text {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.5;
+    margin: 0;
+}
+.session-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    padding: 14px 24px;
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+}
+.btn-session-extend {
+    background-color: var(--warning);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+}
+.btn-session-extend:hover { background-color: var(--warning-dark); }
+
+/* 5. LAYOUT PRINCIPAL (con sidebar) ================================== */
+/* El header y el footer quedan estáticos (fijos al viewport); únicamente
+   .main-scroll-area se desplaza cuando el contenido es más alto que la pantalla. */
+.main-wrapper { display: flex; height: 100vh; overflow: hidden; }
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--white);
+    border-right: 1px solid var(--gray-200);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 12px;
+    z-index: 1001;
+    position: fixed;
+    height: 100vh;
+}
+.sidebar-hamburger {
+    color: var(--ceplan-blue);
+    font-size: 22px;
+    margin-bottom: 24px;
+    cursor: pointer;
+}
+.sidebar-item {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-500);
+    font-size: 18px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: var(--transition);
+}
+.sidebar-item:hover,
+.sidebar-item.active {
+    background-color: rgba(152, 27, 30, 0.1);
+    color: var(--ceplan-red);
+}
+
+.main-container {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Área central desplazable: envuelve breadcrumb + contenido de la página */
+.main-scroll-area {
+    flex: 1;
+    min-height: 0; /* permite que el hijo con overflow se encoja dentro del flex */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+/* El footer institucional es estático dentro del layout con sidebar */
+.main-container > .login-footer-boxes {
+    flex-shrink: 0;
+}
+
+.main-header {
+    flex-shrink: 0;
+    background-color: var(--ceplan-red);
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    color: var(--white);
+}
+.header-actions { display: flex; align-items: center; gap: 16px; }
+.header-icon { color: var(--white); font-size: 20px; cursor: pointer; position: relative; }
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -8px;
+    background-color: var(--ceplan-blue);
+    color: var(--white);
+    font-size: 10px;
+    border-radius: 10px;
+    padding: 2px 6px;
+    font-weight: bold;
+}
+.user-profile-header { display: flex; align-items: center; gap: 12px; }
+.user-info-text { display: flex; flex-direction: column; text-align: right; line-height: 1.2; }
+.user-info-name { font-size: 13px; font-weight: 500; }
+.user-info-role { font-size: 11px; color: rgba(255, 255, 255, 0.8); }
+.avatar-header {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.breadcrumb-container { padding: 16px 32px 0 32px; }
+.breadcrumb-text { font-size: 12px; color: var(--gray-500); }
+.page-title { font-size: 24px; font-weight: 600; color: var(--gray-900); margin-top: 4px; }
+
+.main-content { padding: 24px 32px; flex: 1; }
+
+/* 6. PÁGINA DE PERFIL ================================================ */
+.profile-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 32px;
+    margin-bottom: 24px;
+}
+.profile-header-info { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; }
+.profile-avatar-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: var(--ceplan-blue-soft);
+    color: var(--ceplan-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+}
+.profile-name {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.status-badge {
+    background-color: #e6f4ea;
+    color: var(--success);
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+}
+.status-badge.blocked { background-color: #fdecea; color: #b02a37; }
+.profile-role, .profile-dept { font-size: 14px; color: var(--gray-700); margin: 0 0 4px 0; }
+
+/* Los tabs se indentan para alinearse con el bloque de texto (avatar 80px + gap 24px) */
+.profile-tabs {
+    display: flex;
+    gap: 56px;
+    padding-left: 104px;
+    border-bottom: 1px solid var(--gray-200);
+    margin-bottom: 32px;
+}
+.profile-tab {
+    padding: 12px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-500);
+    cursor: pointer;
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+}
+.profile-tab.active { color: var(--ceplan-blue); border-bottom-color: var(--ceplan-blue); }
+.profile-tab:hover:not(.active) { color: var(--gray-700); }
+
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--gray-700);
+    margin-bottom: 8px;
+}
+.form-control-readonly {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: var(--gray-50);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--gray-900);
+}
+.form-control-editable {
+    width: 100%;
+    padding: 10px 12px;
+    background-color: var(--white);
+    border: 1px solid var(--gray-300);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--gray-900);
+}
+.input-with-icon { position: relative; }
+.input-with-icon input { padding-right: 36px; }
+.edit-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ceplan-blue);
+    cursor: pointer;
+}
+
+/* 7. RESPONSIVE ====================================================== */
+@media (max-width: 992px) {
+    .info-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .main-container { margin-left: 0; }
+    .sidebar { display: none; }
+}

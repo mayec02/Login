@@ -1,0 +1,11 @@
+{
+  "_comentario": "Copia este archivo como 'appsettings.Local.json' (sin .example) y completa tus valores reales. Ese archivo NO se sube al repositorio.",
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=TU_SERVIDOR;Database=gestion_usuarios;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+  },
+  "EmailSettings": {
+    "_comentario": "SenderEmail debe ser una cuenta de Gmail; SenderPassword es una 'contraseña de aplicación' de 16 caracteres (no tu contraseña normal). Generarla en: https://myaccount.google.com/apppasswords",
+    "SenderEmail": "tu-correo@gmail.com",
+    "SenderPassword": "xxxxxxxxxxxxxxxx"
+  }
+}

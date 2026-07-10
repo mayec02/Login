@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <partial name="_Head" />
+</head>
+<body class="login-body">
+    <div class="login-wrapper">
+        <!-- Barra superior -->
+        <div class="top-bar">
+            <partial name="_CeplanLogo" />
+            <i class="bi bi-question-lg header-icon" title="Ayuda"></i>
+        </div>
+
+        <!-- Fondo y Contenido -->
+        <div class="login-background">
+            @RenderBody()
+        </div>
+
+        <partial name="_InstitutionalFooter" />
+    </div>
+
+    <partial name="_Scripts" />
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

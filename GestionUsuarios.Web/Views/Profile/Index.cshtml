@@ -1,0 +1,108 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Perfil de Usuario";
+    var estadoBloqueado = Model.Estado == "Bloqueado";
+}
+
+<div class="profile-card">
+
+    <!-- Cabecera con avatar y datos principales -->
+    <div class="profile-header-info">
+        <div class="profile-avatar-large"><i class="bi bi-person-fill"></i></div>
+        <div>
+            <h2 class="profile-name">
+                @Model.NombreCompleto
+                <span class="status-badge @(estadoBloqueado ? "blocked" : "")">@Model.Estado</span>
+            </h2>
+            <p class="profile-role">@Model.Cargo</p>
+            <p class="profile-dept">@Model.Dependencia</p>
+        </div>
+    </div>
+
+    <!-- Pestañas -->
+    <div class="profile-tabs">
+        <button type="button" class="profile-tab active">Información básica</button>
+        <button type="button" class="profile-tab">Responsabilidades</button>
+        <button type="button" class="profile-tab">Historial de responsabilidades</button>
+    </div>
+
+    <!-- Información básica -->
+    <div class="info-grid">
+
+        <div class="form-group">
+            <label>Nombres</label>
+            <input type="text" class="form-control-readonly" value="@Model.Nombres" readonly />
+        </div>
+        <div class="form-group">
+            <label>Primer Apellido</label>
+            <input type="text" class="form-control-readonly" value="@Model.ApellidoPaterno" readonly />
+        </div>
+        <div class="form-group">
+            <label>Segundo Apellido</label>
+            <input type="text" class="form-control-readonly" value="@Model.ApellidoMaterno" readonly />
+        </div>
+
+        <div class="form-group">
+            <label>Tipo de Documento de Identidad</label>
+            <input type="text" class="form-control-readonly" value="@Model.TipoDocumento" readonly />
+        </div>
+        <div class="form-group">
+            <label>N° de Documento de Identidad</label>
+            <input type="text" class="form-control-readonly" value="@Model.NumeroDocumento" readonly />
+        </div>
+        <div class="form-group">
+            <label>Fecha de nacimiento</label>
+            <input type="text" class="form-control-readonly" value="@Model.FechaNacimiento" readonly />
+        </div>
+
+        <div class="form-group">
+            <label>Nacionalidad</label>
+            <input type="text" class="form-control-readonly" value="@Model.Nacionalidad" readonly />
+        </div>
+        <div class="form-group">
+            <label>Sexo</label>
+            <input type="text" class="form-control-readonly" value="@Model.Sexo" readonly />
+        </div>
+        <div class="form-group">
+            <label>Correo electrónico principal</label>
+            <div class="input-with-icon">
+                <input type="text" class="form-control-editable" value="@Model.CorreoInstitucional" readonly />
+                <i class="bi bi-pencil edit-icon" title="Editar"></i>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Correo electrónico secundario (Opcional)</label>
+            <input type="text" class="form-control-editable" value="@Model.CorreoSecundario" />
+        </div>
+        <div class="form-group">
+            <label>Teléfono Móvil</label>
+            <div class="input-with-icon">
+                <input type="text" class="form-control-editable" value="@Model.TelefonoMovil" readonly />
+                <i class="bi bi-pencil edit-icon" title="Editar"></i>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Teléfono secundario (Opcional)</label>
+            <div class="d-flex gap-2">
+                <select class="form-control-editable" style="width: 90px;">
+                    <option>Tipo</option>
+                    <option>Casa</option>
+                    <option>Trabajo</option>
+                </select>
+                <input type="text" class="form-control-editable flex-grow-1" value="" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Tipo de Contratación</label>
+            <input type="text" class="form-control-readonly" value="@Model.TipoContratacion" readonly />
+        </div>
+        <div class="form-group">
+            <label>Fecha de contratación</label>
+            <input type="text" class="form-control-readonly" value="@Model.FechaContratacion" readonly />
+        </div>
+        <div class="form-group"></div>
+
+    </div>
+</div>

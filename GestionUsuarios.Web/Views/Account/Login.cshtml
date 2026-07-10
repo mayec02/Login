@@ -1,0 +1,113 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar Sesión";
+    Layout = "~/Views/Shared/_LoginLayout.cshtml";
+}
+
+<div class="login-stack">
+
+    <!-- Tarjeta de inicio de sesión -->
+    <div class="login-card">
+        <form asp-action="Login" method="post" id="loginForm" novalidate>
+            @Html.AntiForgeryToken()
+
+            <!-- Selector de tipo de documento (DNI / CE) -->
+            <div class="doc-toggle" role="group" aria-label="Tipo de documento">
+                <button type="button" class="doc-toggle-btn active" data-doc="DNI">DNI</button>
+                <button type="button" class="doc-toggle-btn" data-doc="CE">CE</button>
+            </div>
+            <input type="hidden" asp-for="TipoDocumento" id="tipoDocumento" />
+
+            <!-- Aviso corto de intentos restantes (solo cuando la contraseña fue incorrecta) -->
+            @if (Model.InvalidPassword && Model.RemainingAttempts > 0)
+            {
+                <p class="attempts-note">Le queda(n) <strong>@Model.RemainingAttempts</strong> intento(s) antes del bloqueo de cuenta.</p>
+            }
+
+            <!-- Campo: Usuario -->
+            <div class="field-group">
+                <label asp-for="NombreUsuario" class="field-label">Usuario</label>
+                <div class="input-group login-input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input asp-for="NombreUsuario" class="form-control @(Model.InvalidUsername ? "is-invalid" : "")"
+                           placeholder="Ingrese usuario" id="inputUsuario" autocomplete="username" />
+                </div>
+                @if (Model.InvalidUsername)
+                {
+                    <span class="field-error"><i class="bi bi-exclamation-circle-fill"></i> Usuario incorrecto</span>
+                }
+                else
+                {
+                    <span asp-validation-for="NombreUsuario" class="field-error"></span>
+                }
+            </div>
+
+            <!-- Campo: Contraseña -->
+            <div class="field-group">
+                <label asp-for="Contrasena" class="field-label">Contraseña</label>
+                <div class="input-group login-input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input asp-for="Contrasena" class="form-control @(Model.InvalidPassword ? "is-invalid" : "")" type="password"
+                           placeholder="Ingrese contraseña" id="inputContrasena" autocomplete="current-password" />
+                    <button class="input-group-text toggle-password" type="button" id="togglePassword"
+                            aria-label="Mostrar u ocultar contraseña">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+                @if (Model.InvalidPassword)
+                {
+                    <span class="field-error"><i class="bi bi-exclamation-circle-fill"></i> Contraseña incorrecta</span>
+                }
+                else
+                {
+                    <span asp-validation-for="Contrasena" class="field-error"></span>
+                }
+            </div>
+
+            <!-- Enlace: olvidó contraseña -->
+            <div class="field-group">
+                <a href="#" class="link-blue">¿Olvidó su contraseña?</a>
+            </div>
+
+            <!-- Botón de ingreso -->
+            <div class="d-grid">
+                <button type="submit" class="btn-login" id="btnIngresar" disabled>
+                    <span class="btn-text">Ingresar</span>
+                    <span class="spinner-border spinner-border-sm d-none" id="loginSpinner" role="status"></span>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tarjeta de soporte -->
+    <div class="support-card">
+        <img src="~/images/Ilustracion_soporte.png" alt="Soporte" class="support-icon" />
+        <div class="support-text">
+            ¿Necesita ayuda?, <a href="#" class="link-blue">contacte con el área de soporte</a>.
+        </div>
+    </div>
+</div>
+
+@if (TempData["SessionExpired"] != null)
+{
+    <div class="toast-container">
+        <div class="session-toast" role="alert">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>Su sesión ha expirado debido a inactividad. Por favor, inicie sesión nuevamente.</span>
+            <button type="button" class="toast-close" aria-label="Cerrar">&times;</button>
+            <div class="toast-progress"></div>
+        </div>
+    </div>
+}
+
+@if (TempData["ActivationSuccess"] != null)
+{
+    <div class="toast-container">
+        <div class="session-toast session-toast-success" role="alert">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>@TempData["ActivationSuccess"]</span>
+            <button type="button" class="toast-close" aria-label="Cerrar">&times;</button>
+            <div class="toast-progress"></div>
+        </div>
+    </div>
+}
